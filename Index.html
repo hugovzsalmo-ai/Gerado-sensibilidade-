@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Sensibilidade Free Fire</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #02121f, #000);
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: rgba(255,255,255,0.04);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px #00eaff33;
+            animation: fade 1s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            color: #00eaff;
+            text-shadow: 0 0 12px #00eaff;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 500;
+            color: #bfe9ff;
+        }
+
+        select, input {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            font-size: 17px;
+            background: linear-gradient(45deg, #00eaff, #0066ff);
+            border: none;
+            border-radius: 14px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px #00eaff88;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00eaffcc;
+        }
+
+        .resultado {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.06);
+            border-left: 4px solid #00eaff;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .resultado h2 {
+            color: #00eaff;
+            margin-bottom: 15px;
+        }
+
+        .resultado p {
+            font-size: 17px;
+            margin: 6px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Gerador de Sensibilidade FF</h1>
+
+        <label>Estilo de Jogo</label>
+        <select id="estilo">
+            <option value="rush">Rushador</option>
+            <option value="medio">Equilibrado</option>
+            <option value="suporte">Suporte / Sniper</option>
+        </select>
+
+        <label>DPI do Celular</label>
+        <input type="number" id="dpi" placeholder="Exemplo: 400">
+
+        <button onclick="gerar()">Gerar Sensibilidade</button>
+
+        <div class="resultado" id="resultado"></div>
+    </div>
+
+    <script>
+        function gerar() {
+            const estilo = document.getElementById("estilo").value;
+            const dpi = parseInt(document.getElementById("dpi").value);
+
+            const base = {
+                rush: [85, 100],
+                medio: [70, 85],
+                suporte: [55, 75]
+            };
+
+            const mira = {
+                redDot: [80, 95],
+                mira2: [70, 90],
+                mira4: [60, 80],
+                awm: [40, 60]
+            };
+
+            let ajuste = 1;
+            if (dpi >= 500) ajuste = 0.9;
+            else if (dpi <= 350) ajuste = 1.1;
+
+            function r(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            const sensi = {
+                geral: parseInt(r(...base[estilo]) * ajuste),
+                redDot: parseInt(r(...mira.redDot) * ajuste),
+                mira2: parseInt(r(...mira.mira2) * ajuste),
+                mira4: parseInt(r(...mira.mira4) * ajuste),
+                awm: parseInt(r(...mira.awm) * ajuste)
+            };
+
+            const resultado = document.getElementById("resultado");
+            resultado.style.display = "block";
+
+            resultado.innerHTML = `
+                <h2>Sensibilidade Recomendada</h2>
+                <p><strong>Geral:</strong> ${sensi.geral}</p>
+                <p><strong>Red Dot:</strong> ${sensi.redDot}</p>
+                <p><strong>Mira 2x:</strong> ${sensi.mira2}</p>
+                <p><strong>Mira 4x:</strong> ${sensi.mira4}</p>
+                <p><strong>AWM / Sniper:</strong> ${sensi.awm}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
